@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Messages 💓</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f2f2f7;
+}
+
+/* MUSIC (hidden) */
+audio {
+    display: none;
+}
+
+/* PHONE */
+.screen {
+    max-width: 420px;
+    margin: auto;
+    height: 100vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.top {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+}
+
+/* CHAT */
+.chat {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+/* BUBBLES */
+.bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: pop 0.2s ease;
+}
+
+.them {
+    background: #e5e5ea;
+    margin-right: auto;
+}
+
+.me {
+    background: #0b93f6;
+    color: white;
+    margin-left: auto;
+}
+
+/* animation */
+@keyframes pop {
+    from {transform: scale(0.95); opacity:0;}
+    to {transform: scale(1); opacity:1;}
+}
+
+/* buttons */
+.buttons {
+    text-align: center;
+    padding: 10px;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 14px;
+    background: #0b93f6;
+    color: white;
+    cursor: pointer;
+}
+
+/* pages */
+.page { display:none; }
+.active { display:block; }
+
+/* typing dots */
+.typing {
+    display: flex;
+    gap: 4px;
+    padding: 10px 14px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #999;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+.dot:nth-child(2){animation-delay:0.2s}
+.dot:nth-child(3){animation-delay:0.4s}
+
+@keyframes blink {
+    50% {opacity:0.2;}
+}
+
+/* letter */
+.letter {
+    padding: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* cat */
+.cat {
+    font-size: 40px;
+    text-align: center;
+}
+
+.heart-container {
+    position: relative;
+    width: 220px;
+    height: 200px;
+    margin: 40px auto;
+
+    /* REAL HEART SHAPE */
+    -webkit-clip-path: path("M110 190 L20 100 A50 50 0 1 1 110 50 A50 50 0 1 1 200 100 Z");
+    clip-path: path("M110 190 L20 100 A50 50 0 1 1 110 50 A50 50 0 1 1 200 100 Z");
+
+    overflow: hidden;
+}
+
+.img {
+    position: absolute;
+    width: 50%;          /* each takes HALF */
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: 1s ease;
+}
+
+/* start fully off-screen */
+.left {
+    left: -100%;
+}
+
+.right {
+    right: -100%;
+}
+
+/* slide in perfectly as halves */
+.show .left {
+    left: 0;
+    opacity: 1;
+}
+
+.show .right {
+    right: 0;
+    opacity: 1;
+}
+
+.message {
+    text-align: center;
+    opacity: 0;
+    transition: 1.5s;
+}
+
+.show .message {
+    opacity: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC FIX -->
+<audio id="bgMusic" loop>
+    <source src="bestpart.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen">
+<div class="top">Messages</div>
+
+<div class="chat">
+
+<!-- PAGE 1 INTRO -->
+<div class="page active" id="p1">
+
+    <div class="bubble them">Heyyy 💓</div>
+    <div class="bubble them">How was your day?</div>
+
+    <div class="buttons">
+        <button onclick="day('good')">Good</button>
+        <button onclick="day('mid')">Mid</button>
+        <button onclick="day('bad')">Bad</button>
+    </div>
+
+    <div id="dayReply"></div>
+
+    <div id="feelSection" style="display:none;">
+        <div class="bubble them">How are you feeling?</div>
+
+        <div class="buttons">
+            <button onclick="feel('happy')">Happy</button>
+            <button onclick="feel('tired')">Tired</button>
+            <button onclick="feel('stressed')">Stressed</button>
+        </div>
+
+        <div id="feelReply"></div>
+
+        <div id="continueBtn" style="display:none;" class="buttons">
+            <button onclick="goQ()">Continue</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- QUESTIONS -->
+<div class="page" id="p2">
+
+    <div class="bubble them">I’ve got some questions for you…</div>
+
+    <div class="typing">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="bubble them" id="qText"></div>
+
+    <div class="buttons">
+        <button onclick="answer()">Yes</button>
+        <button onclick="answer()">No</button>
+    </div>
+
+</div>
+
+<!-- LETTER -->
+<div class="page" id="p3">
+
+    <div class="letter">
+
+        Hey Tabo 💓, <br><br>
+        I’ve been trying to find the right words for a while now, but nothing ever feels like it fully carries what I mean. So I’ll just be honest with you.<br><br>
+
+        plus exeh this whole calling me nigga will get you beaten fr now 😤😭😭. infact that reminds me when you said yesterday, you wanted to beat and man handle me!?!? will see about that youngster. <br><br>
+        
+        I’m really glad I met you. Like, genuinely. Out of everyone I’ve come across lately, you’ve become one of the most important parts of my days 😭. It’s kind of crazy how someone can just show up in your life and suddenly change the way your normal days feel. Talking to you is something I actually look forward to, even when I’m tired or not in the best mood. You somehow make everything feel lighter.<br><br>
+
+       You make my day better without even trying 😊. Sometimes it’s the way you talk, sometimes it’s just you being you. I don’t even think you realize how much that means. It’s not every day you find someone who makes you smile just by being in your notifications.<br><br>
+
+        I really do enjoy every conversation we have. It feels easy with you, like I don’t have to overthink everything I say. That kind of comfort is rare, and I don’t take it for granted.<br><br>
+
+        And I care about you a lot 💓, more than I probably say out loud or even show properly.<br><br>
+
+        I hope you liked this coz I had a friend from CBU help me with it since morning 😅💀.<br><br>
+
+        Also, I hope you did well in your exams 📚✨. You didn’t really chat me about them. If things didn’t go as well as expected, don’t stress too much—you’ll do better next time. I know that for sure because you’re such an intelligent girl 😜💓. From what you've showed me but will see if you'll do better than me and we can make a bet on it my treat just tune me the stakes. <br><br>
+       
+        And yeah… I won’t lie to you. I’ve started feeling something a bit deeper than just friendship. I like you, Tabo. More than I probably planned to. But I also don’t want to make things weird or pressure you into feeling anything back. What you feel is completely your choice. <br><br>
+        
+        If you see me as just a friend, I’ll accept that and still appreciate having you in my life. And if you ever feel like there could be something more between us, I’d be open to exploring that slowly without things feeling forced.<br><br>
+        
+        Either way, I just want you to know you matter to me. A lot. Thank you for being you, and for making even the smallest moments feel special 💓.<br><br>
+        
+        Where people see “red flags” or imperfections in someone, I’m willing to acknowledge mine too, because nobody is perfect 😉. I’ve come to understand that everyone has their flaws, and that’s just part of being human.<br><br>
+        
+        ngl, when you came to me that time and said you were on that “no feelings” type of thing with some ohn, it did hurt a bit 😢😢. But at the same time, I understood it. We weren’t dating or anything serious—just two people talking as friends. So I couldn’t really expect more than honesty, even if it stung a little.<br><br>
+        
+        Like 2Pac once said 😂😂, “forever isn’t forever,” so I guess what I’m trying to say is just be my baby till whenever, and if things ever go sideways, we can still be friends and find our way back to being okay 📍.<br><br>
+        
+        Trust is a big thing in life, honestly. You know a lot about me—my secrets, my thoughts, my everything really—and I trust you with all of it 😭💓. I truly believe you wouldn’t just turn around and walk away from that.<br><br>
+        
+        I heard that people on your block do things for "no feelings" attached bines with each other. so anyone can fucks with anyone, but i hope....but ik your differnt and your not like that all 😗😉. <br><br>
+        
+        Just keep going at your own pace. You’re doing better than you think.<br><br>
+        
+        — Someone who’s really glad you exist.
+
+    </div>
+
+    <div class="buttons">
+        <button onclick="nextEnd()">Not the last but least → Continue</button>
+    </div>
+
+</div>
+
+<!-- GOODNIGHT -->
+<div class="page" id="p4">
+
+    <div class="cat">🌙</div>
+
+    <div class="bubble them">
+        Goodnight 💓 sleep tight<br><br>
+        God loves you ❤️<br><br>
+        I love you Tabo 💋🥹😭😭<br><br>
+        dftp 🫶🏾🤞🏾<br><br>
+        Take care 🫂<br><br>
+        bye 🫶🏾👋🏾
+    </div>
+
+    <div class="buttons">
+        <button onclick="goSurprise()">Ohh and one last surprise 💘</button>
+    </div>
+
+</div>
+
+<!-- SURPRISE PAGE -->
+<div class="page" id="p5">
+
+    <div class="heart-container">
+        <img src="her1.jpg" class="img left">
+        <img src="her2.jpg" class="img right">
+    </div>
+
+    <div class="message">
+        You’re something special 💓<br>
+        That’s my heart right there 🫶🏾
+    </div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* 🎵 MUSIC START (FIXED FOR PHONES) */
+const music = document.getElementById("bgMusic");
+music.volume = 0.30;
+
+document.body.addEventListener("click", function startMusic(){
+    music.play().catch(()=>{});
+    document.body.removeEventListener("click", startMusic);
+});
+
+/* QUESTIONS */
+let qIndex = 0;
+
+const questions = [
+"Did you really mean it when you said you actually like me?",
+"Do you believe in soulmates and think were each others soulmates?",
+"Do you feel you could tell me anything?",
+"Do I make your day a bit better sometimes when you've had a bad day and you sometimes don't want to talk about it?",
+"Do you get irritated since i've started teasing you 😈?",
+"Would you really want to see me after i told you i'm back from Lsk?",
+"Would you want to keep talking to me if we eventually kiss?",
+"Do you think I understand you well enough?",
+"Should I keep being me around you, coz i really enjoy your company 😆?",
+"Last one… what would be your answer if i ever asked you to be my girlfriend after a very long time of us just talking and everthings good?"
+];
+
+/* INTRO RESPONSES */
+function day(type){
+    let r = document.getElementById("dayReply");
+
+    if(type==="good"){
+        r.innerHTML = `<div class="bubble me">It was good 👍🏾</div>
+        <div class="bubble them">That’s nice 💓 I’m glad your day went well.</div>`;
+    }
+
+    if(type==="mid"){
+        r.innerHTML = `<div class="bubble me">It was okay</div>
+        <div class="bubble them">Alright 🫶🏾 at least it wasn’t too bad.</div>`;
+    }
+
+    if(type==="bad"){
+        r.innerHTML = `<div class="bubble me">Not great</div>
+        <div class="bubble them">I hope this makes your day a bit better 💓</div>`;
+    }
+
+    document.getElementById("feelSection").style.display = "block";
+}
+
+/* FEELINGS */
+function feel(type){
+    let r = document.getElementById("feelReply");
+
+    if(type==="happy"){
+        r.innerHTML = `<div class="bubble me">I feel happy 🙂</div>
+        <div class="bubble them">That’s good 💓</div>`;
+    }
+
+    if(type==="tired"){
+        r.innerHTML = `<div class="bubble me">I’m tired 😴</div>
+        <div class="bubble them">Make sure you rest 🫶🏾</div>`;
+    }
+
+    if(type==="stressed"){
+        r.innerHTML = `<div class="bubble me">A bit stressed</div>
+        <div class="bubble them">It’s okay… take it easy 💓</div>`;
+    }
+
+    document.getElementById("continueBtn").style.display = "block";
+}
+
+/* CONTINUE */
+function goQ(){
+    switchPage("p1","p2");
+    document.getElementById("qText").innerHTML = questions[0];
+}
+
+/* QUESTIONS */
+function answer(){
+    qIndex++;
+
+    if(qIndex < questions.length){
+        document.getElementById("qText").innerHTML = questions[qIndex];
+    } else {
+        switchPage("p2","p3");
+    }
+}
+
+/* FINAL */
+function nextEnd(){
+    switchPage("p3","p4");
+}
+
+/* SWITCH */
+function switchPage(a,b){
+    document.getElementById(a).classList.remove("active");
+    document.getElementById(b).classList.add("active");
+}
+
+function goSurprise(){
+    switchPage("p4","p5");
+
+    setTimeout(function(){
+        document.getElementById("p5").classList.add("show");
+    }, 100);
+}
+
+</script>
+
+</script>
+
+</body>
+</html>
